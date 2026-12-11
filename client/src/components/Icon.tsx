@@ -2,6 +2,7 @@ import type { IconType } from 'react-icons';
 import {
   LuCopy, LuCheck, LuX, LuCrown, LuSwords,
   LuTrendingUp, LuTrendingDown, LuLock, LuChevronsUp, LuEllipsis, LuTable,
+  LuHouse, LuHotel,
 } from 'react-icons/lu';
 
 // Central icon registry. Add the app's icons here — backed by react-icons, so any
@@ -18,6 +19,8 @@ const ICONS = {
   pushed: LuChevronsUp,         // Blind Bid — pushed
   deciding: LuEllipsis,         // Blind Bid — still deciding
   table: LuTable,               // full scoreboard viewer
+  house: LuHouse,               // Business house
+  hotel: LuHotel,               // Business hotel
 } satisfies Record<string, IconType>;
 
 export type IconName = keyof typeof ICONS;

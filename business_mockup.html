@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Game Board Mockup — 2x Expanded Tile Cards & Compact 6x6 Center</title>
+  <style>
+    :root {
+      --game-felt: #3B0F73;
+      --game-felt-deep: #0f0b18;
+      --game-primary: #E8B53A;
+      --surface-2: #1e182d;
+      --ink: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0d0a14;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .header-banner {
+      text-align: center;
+    }
+    .header-banner h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      color: var(--game-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .header-banner p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .preview-layout {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── 10x10 Board Grid ─────────────────────────────────────────────────── */
+    .board-frame {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      gap: 4px;
+      width: 720px;
+      height: 720px;
+      background: var(--game-felt-deep);
+      border: 2px solid var(--game-primary);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+    }
+
+    /* Base Tile Styling */
+    .tile {
+      background: #1b1626;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px;
+      position: relative;
+      overflow: hidden;
+      font-size: 0.72rem;
+      text-align: center;
+      user-select: none;
+    }
+    /* Horizontal Card layout for Left and Right side tiles */
+    .tile--horizontal {
+      flex-direction: row;
+      padding: 4px 6px;
+      text-align: left;
+    }
+    .tile--horizontal .tile__header {
+      width: 8px;
+      height: 100%;
+      border-radius: 3px 0 0 3px;
+      margin-bottom: 0;
+      margin-right: 6px;
+    }
+    .tile--horizontal .tile__body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      flex: 1;
+    }
+    .tile--horizontal .tile__footer {
+      flex-direction: column;
+      align-items: flex-end;
+      margin-top: 0;
+      width: auto;
+    }
+
+    .tile__header {
+      width: 100%;
+      height: 14px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: 3px;
+    }
+    .tile__name {
+      font-weight: 800;
+      line-height: 1.1;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+    .tile__price {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--game-primary);
+      opacity: 0.9;
+    }
+    .tile__footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      min-height: 16px;
+      margin-top: 4px;
+    }
+
+    /* Owner Badge (Purple Player Cookri) */
+    .owner-badge {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #3B0F73;
+      border: 1.5px solid var(--game-primary);
+      box-shadow: 0 0 6px rgba(232, 181, 58, 0.7);
+    }
+
+    /* Mortgage Badge */
+    .mortgage-badge {
+      background: #b91c1c;
+      color: #fff;
+      font-size: 0.55rem;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* House & Hotel Icon Counters */
+    .icon-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .icon-svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    /* Corner Tile Styling */
+    .tile--corner {
+      background: #251d34;
+      border: 1.5px solid var(--game-primary);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    /* ─── Compact 6x6 Inner Center Area ───────────────────────────────────────── */
+    .board-center {
+      grid-row: 3 / 9;
+      grid-column: 3 / 9;
+      background: var(--game-felt);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: inset 0 0 28px rgba(0,0,0,0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+    }
+    .center-brand {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: rgba(255, 255, 255, 0.15);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+    }
+    .dice-row {
+      display: flex;
+      gap: 10px;
+    }
+    .die-face {
+      width: 36px;
+      height: 36px;
+      background: #ffffff;
+      color: #000;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .action-btn {
+      background: linear-gradient(180deg, #FDF0A6 0%, #E8B53A 60%, #C4911B 100%);
+      color: #14101e;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 20px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    }
+
+    /* ─── Medallion Showcase Panel ────────────────────────────────────────────── */
+    .medallion-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--game-primary);
+      border-radius: 16px;
+      padding: 24px;
+      width: 280px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .medallion-panel h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--game-primary);
+      text-align: center;
+    }
+    .medallion-ring-demo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--game-primary);
+      padding: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    .medallion-solid-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #3B0F73; /* Solid Purple, no gold center gradient */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 14px rgba(0,0,0,0.7);
+    }
+    .medallion-icon {
+      width: 48px;
+      height: 48px;
+      fill: var(--game-primary);
+    }
+    .medallion-desc {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      opacity: 0.85;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-banner">
+    <h1>Business Game Design Mockup (2× Tile Size)</h1>
+    <p>Perimeter Tile Cards Expanded to 2 Grid Units Deep · 6×6 Compact Center · House & Hotel Icons</p>
+  </div>
+
+  <div class="preview-layout">
+    <!-- 10x10 Board Grid -->
+    <div class="board-frame">
+
+      <!-- Corner 9: CLUB (Top-Left 2x2) -->
+      <div class="tile tile--corner" style="grid-row: 1 / 3; grid-column: 1 / 3;">
+        <span>CLUB</span>
+      </div>
+
+      <!-- Top Side Tiles (Row 1-2, Cols 3 to 8) -->
+      <div class="tile" style="grid-row: 1 / 3; grid-column: 3;">
+        <div class="tile__header" style="background:#e11d48"></div>
+        <div class="tile__name">New Delhi</div>
+        <div class="tile__price">₹6,000</div>
+        <div class="tile__footer">
+          <div class="owner-badge" title="Owned by Player"></div>
+          <div class="icon-counter">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>2
+          </div>
+        </div>
+      </div>
+
+      <div class="tile" style="grid-row: 1 / 3; grid-column: 4;">
+        <div class="tile__header" style="background:#3b6fd6"></div>
+        <div class="tile__name">Chandigarh</div>
+        <div class="tile__price">₹2,500</div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile" style="grid-row: 1 / 3; grid-column: 5;">
+        <div class="tile__name">Electric Co</div>
+        <div class="tile__price">₹2,500</div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile" style="grid-row: 1 / 3; grid-column: 6;">
+        <div class="tile__name">BEST</div>
+        <div class="tile__price">₹3,500</div>
+        <div class="tile__footer"><div class="owner-badge"></div></div>
+      </div>
+
+      <div class="tile" style="grid-row: 1 / 3; grid-column: 7;">
+        <div class="tile__header" style="background:#2ea44f"></div>
+        <div class="tile__name">Shimla</div>
+        <div class="tile__price">₹2,200</div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile" style="grid-row: 1 / 3; grid-column: 8;">
+        <div class="tile__header" style="background:#e0a92e"></div>
+        <div class="tile__name">Amritsar</div>
+        <div class="tile__price">₹3,300</div>
+        <div class="tile__footer"><div class="mortgage-badge">MORTGAGE</div></div>
+      </div>
+
+      <!-- Corner 18: JAIL (Top-Right 2x2) -->
+      <div class="tile tile--corner" style="grid-row: 1 / 3; grid-column: 9 / 11;">
+        <span>JAIL</span>
+      </div>
+
+      <!-- Right Side Tiles (Cols 9-10, Rows 3 to 8) -->
+      <div class="tile tile--horizontal" style="grid-row: 3; grid-column: 9 / 11;">
+        <div class="tile__header" style="background:#3b6fd6"></div>
+        <div class="tile__body">
+          <div class="tile__name">Agra</div>
+          <div class="tile__price">₹2,500</div>
+        </div>
+        <div class="tile__footer"><div class="owner-badge"></div></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 4; grid-column: 9 / 11;">
+        <div class="tile__body">
+          <div class="tile__name">Chance</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 5; grid-column: 9 / 11;">
+        <div class="tile__header" style="background:#2ea44f"></div>
+        <div class="tile__body">
+          <div class="tile__name">Kanpur</div>
+          <div class="tile__price">₹4,000</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 6; grid-column: 9 / 11;">
+        <div class="tile__header" style="background:#e0a92e"></div>
+        <div class="tile__body">
+          <div class="tile__name">Patna</div>
+          <div class="tile__price">₹2,000</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 7; grid-column: 9 / 11;">
+        <div class="tile__header" style="background:#d64545"></div>
+        <div class="tile__body">
+          <div class="tile__name">Darjeeling</div>
+          <div class="tile__price">₹2,500</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 8; grid-column: 9 / 11;">
+        <div class="tile__body">
+          <div class="tile__name">Air India</div>
+          <div class="tile__price">₹10,500</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <!-- Corner 27: REST HOUSE (Bottom-Right 2x2) -->
+      <div class="tile tile--corner" style="grid-row: 9 / 11; grid-column: 9 / 11;">
+        <span>REST HOUSE</span>
+      </div>
+
+      <!-- Bottom Side Tiles (Row 9-10, Cols 3 to 8) -->
+      <div class="tile" style="grid-row: 9 / 11; grid-column: 8;">
+        <div class="tile__header" style="background:#e0a92e"></div>
+        <div class="tile__name">Chennai</div>
+        <div class="tile__price">₹7,000</div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile" style="grid-row: 9 / 11; grid-column: 7;">
+        <div class="tile__name">Comm. Chest</div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile" style="grid-row: 9 / 11; grid-column: 6;">
+        <div class="tile__header" style="background:#d64545"></div>
+        <div class="tile__name">Bengaluru</div>
+        <div class="tile__price">₹4,000</div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile" style="grid-row: 9 / 11; grid-column: 5;">
+        <div class="tile__name">Wealth Tax</div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile" style="grid-row: 9 / 11; grid-column: 4;">
+        <div class="tile__header" style="background:#3b6fd6"></div>
+        <div class="tile__name">Mysore</div>
+        <div class="tile__price">₹2,500</div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile" style="grid-row: 9 / 11; grid-column: 3;">
+        <div class="tile__header" style="background:#2ea44f"></div>
+        <div class="tile__name">Cochin</div>
+        <div class="tile__price">₹3,000</div>
+        <div class="tile__footer">
+          <div class="owner-badge"></div>
+          <div class="icon-counter">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16M9 7h2M9 11h2M9 15h2M13 7h2M13 11h2M13 15h2"/></svg>1
+          </div>
+        </div>
+      </div>
+
+      <!-- Corner 0: START (Bottom-Left 2x2) -->
+      <div class="tile tile--corner" style="grid-row: 9 / 11; grid-column: 1 / 3;">
+        <span>START</span>
+      </div>
+
+      <!-- Left Side Tiles (Cols 1-2, Rows 3 to 8) -->
+      <div class="tile tile--horizontal" style="grid-row: 8; grid-column: 1 / 3;">
+        <div class="tile__header" style="background:#e0a92e"></div>
+        <div class="tile__body">
+          <div class="tile__name">Jaipur</div>
+          <div class="tile__price">₹3,000</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 7; grid-column: 1 / 3;">
+        <div class="tile__body">
+          <div class="tile__name">Chance</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 6; grid-column: 1 / 3;">
+        <div class="tile__header" style="background:#2ea44f"></div>
+        <div class="tile__body">
+          <div class="tile__name">Indore</div>
+          <div class="tile__price">₹1,500</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 5; grid-column: 1 / 3;">
+        <div class="tile__body">
+          <div class="tile__name">Income Tax</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 4; grid-column: 1 / 3;">
+        <div class="tile__header" style="background:#3b6fd6"></div>
+        <div class="tile__body">
+          <div class="tile__name">Ahmedabad</div>
+          <div class="tile__price">₹8,500</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <div class="tile tile--horizontal" style="grid-row: 3; grid-column: 1 / 3;">
+        <div class="tile__body">
+          <div class="tile__name">Railway</div>
+          <div class="tile__price">₹9,500</div>
+        </div>
+        <div class="tile__footer"></div>
+      </div>
+
+      <!-- Compact 6x6 Inner Center Area -->
+      <div class="board-center">
+        <div class="center-brand">BUSINESS</div>
+        <div class="dice-row">
+          <div class="die-face">5</div>
+          <div class="die-face">2</div>
+        </div>
+        <button class="action-btn">🎲 Roll dice</button>
+      </div>
+
+    </div>
+
+    <!-- Business Medallion Solid Demo -->
+    <div class="medallion-panel">
+      <h3>Business Medallion</h3>
+      <div class="medallion-ring-demo">
+        <div class="medallion-solid-inner">
+          <svg class="medallion-icon" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+        </div>
+      </div>
+      <p class="medallion-desc">Center gold gradient removed. Solid royal purple background applied to match the game aesthetic.</p>
+    </div>
+  </div>
+
+</body>
+</html>
